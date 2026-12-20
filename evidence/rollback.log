@@ -1,0 +1,36 @@
+Separate local rollback control • 2026-12-20
+Go 1.27.5 linux/arm64, golang:1.27.5-bookworm
+Docker image ID sha256:85748d6371188f0d940e4ed13d55acf79f4cc80b64c5a58cd0ad2aa316140258
+Commitkin Go suite from 1d9e831824a063a7f012a4c3749537cab27e4ca4, offline
+Consumer source 7150ba56da768627f0acbf01a8193c49eabdd1ec
+Consumer unifi Git tree adf33e4f10dcb6c9c7fd4ee2d2c31372ede200d9
+go.mod sha256 405b57064f3f84a7f77ef64b6caa1850b3314b00f688b8c6cbc1cbd902809c90
+Completed go.sum sha256 e8be847d13df691fc81fa2afb18ef0a5f9e1d687add5457a5a3bf81aff44858f
+go test -run ^TestIpsSuppressionAlertsRoundTrip$ ./unifi
+
+After two local failures on 91a2ea464e8ac15fc9d40498c87331c95049372a,
+restore ead99009383eda588d84774bad069ffe64e67ebb, the same SDK revision
+selected by the provider's rollback in PR 498. Freshly package the pin
+and extract it into a clean target directory. Keep all provider sources,
+requirements, checksums and other modules fixed. Go's selected version
+label stays at the original pin in every attempt. The temporary replacement
+and verified ZIP contents determine the code actually compiled.
+This replays the rollback on the August source, not the later provider tree.
+
+COMMITKIN_PACKAGE {"artifact":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+exit=0
+{
+	"Path": "github.com/ubiquiti-community/go-unifi",
+	"Version": "v1.33.43-0.20260824085237-ead99009383e",
+	"Replace": {
+		"Path": "/tmp/commitkin-go-target",
+		"Dir": "/tmp/commitkin-go-target",
+		"GoMod": "/tmp/commitkin-go-target/go.mod",
+		"GoVersion": "1.25.0"
+	},
+	"Dir": "/tmp/commitkin-go-target",
+	"GoMod": "/tmp/commitkin-go-target/go.mod",
+	"GoVersion": "1.25.0"
+}

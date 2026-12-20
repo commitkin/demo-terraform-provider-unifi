@@ -1,0 +1,56 @@
+Commitkin • Terraform provider for UniFi against go-unifi • 2026-12-20
+Independent historical replay, not a check on an upstream pull request.
+
+Demo PR      https://github.com/commitkin/demo-go-unifi/pull/1
+Check        https://github.com/commitkin/demo-go-unifi/pull/1/checks?check_run_id=156419857267
+App          commitkin (2043789)
+Comparison   01a295ac-47aa-7deb-a879-006af2d9920c
+Execution    01a295ac-47ad-7874-bf83-f5d15e0b0a32
+Workflow     https://github.com/commitkin/demo-terraform-provider-unifi/actions/runs/50691580061
+Verification https://github.com/commitkin/demo-terraform-provider-unifi/actions/runs/50691222640
+
+Original SDK -> demo-go-unifi
+ead99009383eda588d84774bad069ffe64e67ebb -> ce1d7476612ef62eeacf3a887eee24daff7b8c18 (passing pin)
+9bdbee48a828a76fc997aea278758cfd641a1366 -> 9f23714243cf8759a06b40a509467f0481f5cc09 (v10 model regeneration)
+91a2ea464e8ac15fc9d40498c87331c95049372a -> b77b3d7695c0352b782c582c504a18da2bd68d51 (SDK build repaired)
+Base       ce1d7476612ef62eeacf3a887eee24daff7b8c18
+Head       b77b3d7695c0352b782c582c504a18da2bd68d51
+Test merge 5b58cbe3913a1c6f6844abb987c1cb9fc94391f5
+Merge and head tree dad9d010e399a8d6b0bee30f1d294385dd76a249
+The original SDK trees omit only .github, .vscode and .goreleaser.yaml in the demo.
+The first commit alone has a duplicate IgmpSnooping declaration in the SDK.
+The second lets the compiler reach the provider. The DNS pointer change came later.
+
+Original provider 7150ba56da768627f0acbf01a8193c49eabdd1ec
+Demo consumer     3af0972efeb8f503d49ddd2b448beb6c838db4a4
+Provider unifi tree adf33e4f10dcb6c9c7fd4ee2d2c31372ede200d9
+Command           go test -run ^TestIpsSuppressionAlertsRoundTrip$ ./unifi
+Test file SHA-256 4e18889c07b970a077e2a49e2ad7340a68c5d7cf249c8e62f9c44ec9fed1074e
+go.mod SHA-256    405b57064f3f84a7f77ef64b6caa1850b3314b00f688b8c6cbc1cbd902809c90
+go.sum SHA-256    8ba1f411c2140d8c7f4a07e456d6a16011251d6cf81180ce4e7d27dd0fcbe1fc (original)
+go.sum SHA-256    e8be847d13df691fc81fa2afb18ef0a5f9e1d687add5457a5a3bf81aff44858f (411 extra checksum lines from go mod download all)
+Workflow SHA-256  4b55b7d6335dcc44675e24ad48a6f2c198d27dd5b0337a2f976bf444f7ffbec1
+Runner 0.0.1      84f5460931bded99e3dc0a071d6a5e55dd4cf6a091447b1940383fe4dd9e81fd
+Go 1.27.5 Linux amd64. The Go helper verifies the module extracted from each ZIP,
+temporarily replaces the SDK, and fingerprints all other selected modules.
+The selected version remains the provider's original version label.
+See local.log for the local repeat and additional build diagnostics.
+See rollback.log for a separate local control on Linux arm64.
+
+Recorded App verdict   regression (candidate_failed)
+Compiler excerpts from the final COMMITKIN_RESULTS event below
+unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression
+
+Timestamped workflow excerpts. Verification on the base
+2026-12-20T22:55:42.0379626Z COMMITKIN_PACKAGE {"artifact":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+2026-12-20T22:55:42.0382087Z COMMITKIN_TEST_START
+2026-12-20T22:56:30.3529075Z COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+
+Hosted comparison, one attempt per side, base then proposed merge
+2026-12-20T22:59:24.0979392Z COMMITKIN_PACKAGE {"artifact":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+2026-12-20T22:59:24.0981273Z COMMITKIN_TEST_START
+2026-12-20T23:00:16.8732407Z COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+2026-12-20T23:00:30.2842934Z COMMITKIN_PACKAGE {"artifact":"c8e0fef87f93f4ca199e265669ea4962d1f7db771bcaddcbace3a3fbf1b8cf8d","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"c8e0fef87f93f4ca199e265669ea4962d1f7db771bcaddcbace3a3fbf1b8cf8d","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+2026-12-20T23:00:30.2845109Z COMMITKIN_TEST_START
+2026-12-20T23:01:19.8623312Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/ubiquiti-community/terraform-provider-unifi/unifi · unifi/device_resource.go:3112:50: radio.AssistedRoamingEnabled undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3113:58: radio.AssistedRoamingRssi undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3470:11: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3470:43: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3471:18: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3472:47: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:12: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3474:53: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:53: too many errors | unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression | unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression"]}

@@ -1,0 +1,283 @@
+Local revision trace • 2026-12-20 • Go 1.27.5 linux/arm64
+Same inputs and offline suite as rollback.log. Producer ZIPs omit .github,
+.vscode and .goreleaser.yaml. The consumer contains the original Go files,
+unifi tree, LICENSE, go.mod and completed go.sum. Each attempt starts from
+the same source in a fresh working directory with a shared Go build cache.
+go test -run ^TestIpsSuppressionAlertsRoundTrip$ ./unifi
+
+base ead99009383eda588d84774bad069ffe64e67ebb
+COMMITKIN_PACKAGE {"artifact":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"9b3cb555386380edec278a9f955b2a99601ae9fc0a5e59759f87413cd043a643","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+exit=0
+{
+	"Path": "github.com/ubiquiti-community/go-unifi",
+	"Version": "v1.33.43-0.20260824085237-ead99009383e",
+	"Replace": {
+		"Path": "/tmp/commitkin-go-target",
+		"Dir": "/tmp/commitkin-go-target",
+		"GoMod": "/tmp/commitkin-go-target/go.mod",
+		"GoVersion": "1.25.0"
+	},
+	"Dir": "/tmp/commitkin-go-target",
+	"GoMod": "/tmp/commitkin-go-target/go.mod",
+	"GoVersion": "1.25.0"
+}
+
+regen 9bdbee48a828a76fc997aea278758cfd641a1366
+COMMITKIN_PACKAGE {"artifact":"de66ba46846284066d84673fdbb53add9cf74125fa3894eb871c70dd0176ce79","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"de66ba46846284066d84673fdbb53add9cf74125fa3894eb871c70dd0176ce79","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+COMMITKIN_TEST_START
+unconfirmed failure in github.com/ubiquiti-community/terraform-provider-unifi/unifi
+exit=2
+{
+	"Path": "github.com/ubiquiti-community/go-unifi",
+	"Version": "v1.33.43-0.20260824085237-ead99009383e",
+	"Replace": {
+		"Path": "/tmp/commitkin-go-target",
+		"Dir": "/tmp/commitkin-go-target",
+		"GoMod": "/tmp/commitkin-go-target/go.mod",
+		"GoVersion": "1.25.0"
+	},
+	"Dir": "/tmp/commitkin-go-target",
+	"GoMod": "/tmp/commitkin-go-target/go.mod",
+	"GoVersion": "1.25.0"
+}
+
+repair 91a2ea464e8ac15fc9d40498c87331c95049372a
+COMMITKIN_PACKAGE {"artifact":"c8e0fef87f93f4ca199e265669ea4962d1f7db771bcaddcbace3a3fbf1b8cf8d","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"c8e0fef87f93f4ca199e265669ea4962d1f7db771bcaddcbace3a3fbf1b8cf8d","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/ubiquiti-community/terraform-provider-unifi/unifi · unifi/device_resource.go:3112:50: radio.AssistedRoamingEnabled undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3113:58: radio.AssistedRoamingRssi undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3470:11: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3470:43: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3471:18: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3472:47: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:12: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3474:53: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:53: too many errors | unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression | unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression"]}
+exit=1
+{
+	"Path": "github.com/ubiquiti-community/go-unifi",
+	"Version": "v1.33.43-0.20260824085237-ead99009383e",
+	"Replace": {
+		"Path": "/tmp/commitkin-go-target",
+		"Dir": "/tmp/commitkin-go-target",
+		"GoMod": "/tmp/commitkin-go-target/go.mod",
+		"GoVersion": "1.25.0"
+	},
+	"Dir": "/tmp/commitkin-go-target",
+	"GoMod": "/tmp/commitkin-go-target/go.mod",
+	"GoVersion": "1.25.0"
+}
+
+release ced191d68c5211b58cfe5411781924930de38a2d
+COMMITKIN_PACKAGE {"artifact":"278709ee0e5449f5791e074dc9551e5ed1e4f501157d0c09f092728063b71def","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"278709ee0e5449f5791e074dc9551e5ed1e4f501157d0c09f092728063b71def","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/ubiquiti-community/terraform-provider-unifi/unifi · unifi/device_resource.go:3112:50: radio.AssistedRoamingEnabled undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3113:58: radio.AssistedRoamingRssi undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3470:11: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3470:43: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3471:18: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3472:47: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:12: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3474:53: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:53: too many errors | unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression | unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression"]}
+exit=1
+{
+	"Path": "github.com/ubiquiti-community/go-unifi",
+	"Version": "v1.33.43-0.20260824085237-ead99009383e",
+	"Replace": {
+		"Path": "/tmp/commitkin-go-target",
+		"Dir": "/tmp/commitkin-go-target",
+		"GoMod": "/tmp/commitkin-go-target/go.mod",
+		"GoVersion": "1.25.0"
+	},
+	"Dir": "/tmp/commitkin-go-target",
+	"GoMod": "/tmp/commitkin-go-target/go.mod",
+	"GoVersion": "1.25.0"
+}
+
+retry 91a2ea464e8ac15fc9d40498c87331c95049372a
+COMMITKIN_PACKAGE {"artifact":"c8e0fef87f93f4ca199e265669ea4962d1f7db771bcaddcbace3a3fbf1b8cf8d","dependencies":"c180b648115601b305847839af5e93706c7b4e6a6b2045f87e8f5467704e7df5","installed":"c8e0fef87f93f4ca199e265669ea4962d1f7db771bcaddcbace3a3fbf1b8cf8d","selected_version":"v1.33.43-0.20260824085237-ead99009383e"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/ubiquiti-community/terraform-provider-unifi/unifi · unifi/device_resource.go:3112:50: radio.AssistedRoamingEnabled undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3113:58: radio.AssistedRoamingRssi undefined (type \"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3470:11: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3470:43: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3471:18: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3472:47: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:12: radio.AssistedRoamingEnabled undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingEnabled) | unifi/device_resource.go:3474:53: radio.AssistedRoamingRssi undefined (type *\"github.com/ubiquiti-community/go-unifi/unifi\".DeviceRadioTable has no field or method AssistedRoamingRssi) | unifi/device_resource.go:3474:53: too many errors | unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression | unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression"]}
+exit=1
+{
+	"Path": "github.com/ubiquiti-community/go-unifi",
+	"Version": "v1.33.43-0.20260824085237-ead99009383e",
+	"Replace": {
+		"Path": "/tmp/commitkin-go-target",
+		"Dir": "/tmp/commitkin-go-target",
+		"GoMod": "/tmp/commitkin-go-target/go.mod",
+		"GoVersion": "1.25.0"
+	},
+	"Dir": "/tmp/commitkin-go-target",
+	"GoMod": "/tmp/commitkin-go-target/go.mod",
+	"GoVersion": "1.25.0"
+}
+
+Supplemental diagnostics from the same ZIPs, separate from Commitkin.
+base = working pin, regen = model regeneration, repair = SDK build repair,
+release = v1.34.0 containing the later DNS change. Fresh copies of the
+same provider and a temporary replacement per build. The compiler's -e
+option lifts the normal diagnostic limit in the provider package.
+go build -mod=readonly -gcflags=github.com/ubiquiti-community/terraform-provider-unifi/unifi=-e ./...
+
+go version go1.27.5 linux/arm64
+github.com/ubiquiti-community/go-unifi v1.33.43-0.20260824085237-ead99009383e => /zips/base/github.com/ubiquiti-community/go-unifi@v0.0.0
+exit=0
+github.com/ubiquiti-community/go-unifi v1.33.43-0.20260824085237-ead99009383e => /zips/regen/github.com/ubiquiti-community/go-unifi@v0.0.0
+# github.com/ubiquiti-community/go-unifi/unifi/settings
+/zips/regen/github.com/ubiquiti-community/go-unifi@v0.0.0/unifi/settings/igmp_snooping.go:13:6: IgmpSnooping redeclared in this block
+	/zips/regen/github.com/ubiquiti-community/go-unifi@v0.0.0/unifi/settings/igmp_snooping.generated.go:24:6: other declaration of IgmpSnooping
+exit=1
+github.com/ubiquiti-community/go-unifi v1.33.43-0.20260824085237-ead99009383e => /zips/repair/github.com/ubiquiti-community/go-unifi@v0.0.0
+# github.com/ubiquiti-community/terraform-provider-unifi/unifi
+unifi/setting_resource.go:2208:17: ipsSetting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:2220:16: ipsSetting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:2690:11: setting.GeoIPFilteringEnabled undefined (type *settings.Usg has no field or method GeoIPFilteringEnabled)
+unifi/setting_resource.go:2693:11: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2697:11: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2707:11: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2710:11: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:2773:11: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2776:11: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2779:11: setting.GeoIPFilteringEnabled undefined (type *settings.Usg has no field or method GeoIPFilteringEnabled)
+unifi/setting_resource.go:2782:11: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:2922:14: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2923:58: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2932:14: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2933:62: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2942:57: setting.GeoIPFilteringEnabled undefined (type *settings.Usg has no field or method GeoIPFilteringEnabled)
+unifi/setting_resource.go:2949:14: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:2951:13: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3471:20: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3484:23: undefined: settings.SettingIpsAlerts
+unifi/setting_resource.go:3488:26: undefined: settings.SettingIpsWhitelist
+unifi/setting_resource.go:3518:10: sent.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3529:13: current.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3533:39: sent.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3539:15: sent.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3606:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3607:12: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3607:36: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3610:12: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3611:13: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3612:14: undefined: settings.SettingIpsWhitelist
+unifi/setting_resource.go:3626:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3627:12: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3627:36: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3630:22: undefined: settings.SettingIpsAlerts
+unifi/setting_resource.go:3646:55: undefined: settings.SettingIpsTracking
+unifi/setting_resource.go:3653:48: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3755:28: undefined: settings.SettingIpsWhitelist
+unifi/setting_resource.go:3756:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3757:24: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3777:25: undefined: settings.SettingIpsAlerts
+unifi/setting_resource.go:3778:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3779:21: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/device_resource.go:3112:50: radio.AssistedRoamingEnabled undefined (type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingEnabled)
+unifi/device_resource.go:3113:58: radio.AssistedRoamingRssi undefined (type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3470:11: radio.AssistedRoamingEnabled undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingEnabled)
+unifi/device_resource.go:3470:43: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3471:18: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3472:47: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3474:12: radio.AssistedRoamingEnabled undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingEnabled)
+unifi/device_resource.go:3474:53: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3475:9: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3516:4: unknown field AssistedRoamingEnabled in struct literal of type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable
+unifi/device_resource.go:3517:4: unknown field AssistedRoamingRssi in struct literal of type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable
+unifi/wlan_resource.go:1572:3: unknown field BandsteeringMode in struct literal of type "github.com/ubiquiti-community/go-unifi/unifi".WLAN
+unifi/wlan_resource.go:1862:10: wlan.BandsteeringMode undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".WLAN has no field or method BandsteeringMode)
+unifi/wlan_resource.go:1863:51: wlan.BandsteeringMode undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".WLAN has no field or method BandsteeringMode)
+exit=1
+github.com/ubiquiti-community/go-unifi v1.33.43-0.20260824085237-ead99009383e => /zips/release/github.com/ubiquiti-community/go-unifi@v0.0.0
+# github.com/ubiquiti-community/terraform-provider-unifi/unifi
+unifi/setting_resource.go:2208:17: ipsSetting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:2220:16: ipsSetting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:2690:11: setting.GeoIPFilteringEnabled undefined (type *settings.Usg has no field or method GeoIPFilteringEnabled)
+unifi/setting_resource.go:2693:11: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2697:11: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2707:11: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2710:11: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:2773:11: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2776:11: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2779:11: setting.GeoIPFilteringEnabled undefined (type *settings.Usg has no field or method GeoIPFilteringEnabled)
+unifi/setting_resource.go:2782:11: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:2922:14: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2923:58: setting.GeoIPFilteringBlock undefined (type *settings.Usg has no field or method GeoIPFilteringBlock)
+unifi/setting_resource.go:2932:14: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2933:62: setting.GeoIPFilteringCountries undefined (type *settings.Usg has no field or method GeoIPFilteringCountries)
+unifi/setting_resource.go:2942:57: setting.GeoIPFilteringEnabled undefined (type *settings.Usg has no field or method GeoIPFilteringEnabled)
+unifi/setting_resource.go:2949:14: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:2951:13: setting.GeoIPFilteringTrafficDirection undefined (type *settings.Usg has no field or method GeoIPFilteringTrafficDirection)
+unifi/setting_resource.go:3466:60: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3471:20: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3481:53: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3484:23: undefined: settings.SettingIpsAlerts
+unifi/setting_resource.go:3488:26: undefined: settings.SettingIpsWhitelist
+unifi/setting_resource.go:3518:10: sent.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3529:13: current.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3533:39: sent.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3539:15: sent.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3606:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3607:12: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3607:36: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3610:12: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3611:13: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3612:14: undefined: settings.SettingIpsWhitelist
+unifi/setting_resource.go:3626:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3627:12: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3627:36: undefined: settings.SettingIpsSuppression
+unifi/setting_resource.go:3630:22: undefined: settings.SettingIpsAlerts
+unifi/setting_resource.go:3646:55: undefined: settings.SettingIpsTracking
+unifi/setting_resource.go:3653:48: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3755:28: undefined: settings.SettingIpsWhitelist
+unifi/setting_resource.go:3756:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3757:24: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3777:25: undefined: settings.SettingIpsAlerts
+unifi/setting_resource.go:3778:14: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/setting_resource.go:3779:21: setting.Suppression undefined (type *settings.Ips has no field or method Suppression)
+unifi/device_resource.go:3112:50: radio.AssistedRoamingEnabled undefined (type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingEnabled)
+unifi/device_resource.go:3113:58: radio.AssistedRoamingRssi undefined (type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3470:11: radio.AssistedRoamingEnabled undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingEnabled)
+unifi/device_resource.go:3470:43: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3471:18: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3472:47: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3474:12: radio.AssistedRoamingEnabled undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingEnabled)
+unifi/device_resource.go:3474:53: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3475:9: radio.AssistedRoamingRssi undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable has no field or method AssistedRoamingRssi)
+unifi/device_resource.go:3516:4: unknown field AssistedRoamingEnabled in struct literal of type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable
+unifi/device_resource.go:3517:4: unknown field AssistedRoamingRssi in struct literal of type "github.com/ubiquiti-community/go-unifi/unifi".DeviceRadioTable
+unifi/network_data_source.go:682:4: cannot use network.DHCPDDNS1 (variable of type *string) as string value in argument to collectNonEmptyStrings
+unifi/network_data_source.go:682:23: cannot use network.DHCPDDNS2 (variable of type *string) as string value in argument to collectNonEmptyStrings
+unifi/network_data_source.go:682:42: cannot use network.DHCPDDNS3 (variable of type *string) as string value in argument to collectNonEmptyStrings
+unifi/network_data_source.go:682:61: cannot use network.DHCPDDNS4 (variable of type *string) as string value in argument to collectNonEmptyStrings
+unifi/network_resource.go:1868:28: cannot use dns (variable of type string) as *string value in assignment
+unifi/network_resource.go:1870:28: cannot use dns (variable of type string) as *string value in assignment
+unifi/network_resource.go:1872:28: cannot use dns (variable of type string) as *string value in assignment
+unifi/network_resource.go:1874:28: cannot use dns (variable of type string) as *string value in assignment
+unifi/network_resource.go:1881:28: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1883:28: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1885:28: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1887:28: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1893:25: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1894:25: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1895:25: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1896:25: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1919:23: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1920:23: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1921:23: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:1922:23: cannot use "" (untyped string constant) as *string value in assignment
+unifi/network_resource.go:2360:27: invalid operation: network.DHCPDDNS1 != "" (mismatched types *string and untyped string)
+unifi/network_resource.go:2361:36: cannot use network.DHCPDDNS1 (variable of type *string) as string value in argument to append
+unifi/network_resource.go:2363:27: invalid operation: network.DHCPDDNS2 != "" (mismatched types *string and untyped string)
+unifi/network_resource.go:2364:36: cannot use network.DHCPDDNS2 (variable of type *string) as string value in argument to append
+unifi/network_resource.go:2366:27: invalid operation: network.DHCPDDNS3 != "" (mismatched types *string and untyped string)
+unifi/network_resource.go:2367:36: cannot use network.DHCPDDNS3 (variable of type *string) as string value in argument to append
+unifi/network_resource.go:2369:27: invalid operation: network.DHCPDDNS4 != "" (mismatched types *string and untyped string)
+unifi/network_resource.go:2370:36: cannot use network.DHCPDDNS4 (variable of type *string) as string value in argument to append
+unifi/vpn_client_resource.go:760:27: cannot use dnsServers[0] (variable of type string) as *string value in assignment
+unifi/vpn_client_resource.go:763:27: cannot use dnsServers[1] (variable of type string) as *string value in assignment
+unifi/vpn_client_resource.go:806:28: cannot use parsed.DNS[0] (variable of type string) as *string value in assignment
+unifi/vpn_client_resource.go:809:28: cannot use parsed.DNS[1] (variable of type string) as *string value in assignment
+unifi/vpn_client_resource.go:921:27: invalid operation: network.DHCPDDNS1 != "" (mismatched types *string and untyped string)
+unifi/vpn_client_resource.go:922:36: cannot use network.DHCPDDNS1 (variable of type *string) as string value in argument to append
+unifi/vpn_client_resource.go:924:27: invalid operation: network.DHCPDDNS2 != "" (mismatched types *string and untyped string)
+unifi/vpn_client_resource.go:925:36: cannot use network.DHCPDDNS2 (variable of type *string) as string value in argument to append
+unifi/vpn_server_resource.go:863:27: cannot use dnsServers[0] (variable of type string) as *string value in assignment
+unifi/vpn_server_resource.go:870:27: cannot use dnsServers[1] (variable of type string) as *string value in assignment
+unifi/vpn_server_resource.go:986:27: invalid operation: network.DHCPDDNS1 != "" (mismatched types *string and untyped string)
+unifi/vpn_server_resource.go:987:36: cannot use network.DHCPDDNS1 (variable of type *string) as string value in argument to append
+unifi/vpn_server_resource.go:989:27: invalid operation: network.DHCPDDNS2 != "" (mismatched types *string and untyped string)
+unifi/vpn_server_resource.go:990:36: cannot use network.DHCPDDNS2 (variable of type *string) as string value in argument to append
+unifi/wlan_resource.go:1572:3: unknown field BandsteeringMode in struct literal of type "github.com/ubiquiti-community/go-unifi/unifi".WLAN
+unifi/wlan_resource.go:1862:10: wlan.BandsteeringMode undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".WLAN has no field or method BandsteeringMode)
+unifi/wlan_resource.go:1863:51: wlan.BandsteeringMode undefined (type *"github.com/ubiquiti-community/go-unifi/unifi".WLAN has no field or method BandsteeringMode)
+exit=1
